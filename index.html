@@ -2,18 +2,388 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Flipkart Clone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JamboMart - Kenya's Best Online Shopping</title>
   <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
 
-<header>
-  <div class="logo">Flipkart</div>
-  <input type="text" id="search" placeholder="Search for products...">
-  <button onclick="searchProduct()">Search</button>
+<!-- Header -->
+<header class="main-header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-shopping-cart"></i>
+        <span>JamboMart</span>
+      </div>
+
+      <div class="search-container">
+        <input type="text" id="search" placeholder="Search for products...">
+        <button onclick="searchProduct()">Search</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="action-btn" onclick="showCart()">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="action-text">Cart</span>
+          <span id="cart-count" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
 </header>
 
+<!-- Hero Section with Offers -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Karibu JamboMart</h1>
+      <p>Kenya's favorite online marketplace - Hakuna Matata shopping!</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <i class="fas fa-truck"></i>
+          <span>Free Delivery</span>
+        </div>
+        <div class="stat">
+          <i class="fas fa-shield-alt"></i>
+          <span>M-Pesa Payment</span>
+        </div>
+        <div class="stat">
+          <i class="fas fa-undo"></i>
+          <span>Easy Returns</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-offers">
+      <div class="offer-card">
+        <div class="offer-badge">UP TO 70% OFF</div>
+        <h3>Tech & Gadgets</h3>
+        <p>Safaricom phones & latest tech deals</p>
+        <button onclick="filterByCategory('electronics')" class="offer-btn">Shop Now</button>
+      </div>
+      <div class="offer-card">
+        <div class="offer-badge">50% OFF</div>
+        <h3>Local Fashion</h3>
+        <p>Kikoi, Maasai jewelry & traditional wear</p>
+        <button onclick="filterByCategory('fashion')" class="offer-btn">Explore</button>
+      </div>
+      <div class="offer-card">
+        <div class="offer-badge">KENYAN MADE</div>
+        <h3>Home & Kitchen</h3>
+        <p>Local crafts & home essentials</p>
+        <button onclick="filterByCategory('home-kitchen')" class="offer-btn">View Deals</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Categories -->
+<section class="featured-categories">
+  <div class="container">
+    <h2>Shop by Category</h2>
+    <div class="categories-grid">
+      <div class="category-card" onclick="filterByCategory('electronics')">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Phones & Tech</h3>
+        <p>Safaricom & Airtel deals</p>
+      </div>
+      <div class="category-card" onclick="filterByCategory('fashion')">
+        <i class="fas fa-tshirt"></i>
+        <h3>Kenyan Fashion</h3>
+        <p>Kikoi & traditional wear</p>
+      </div>
+      <div class="category-card" onclick="filterByCategory('home-kitchen')">
+        <i class="fas fa-home"></i>
+        <h3>Home & Kitchen</h3>
+        <p>Local crafts & essentials</p>
+      </div>
+      <div class="category-card" onclick="filterByCategory('books-media')">
+        <i class="fas fa-book"></i>
+        <h3>Books & Media</h3>
+        <p>Kenyan authors & music</p>
+      </div>
+      <div class="category-card" onclick="filterByCategory('sports-fitness')">
+        <i class="fas fa-dumbbell"></i>
+        <h3>Sports</h3>
+        <p>Fitness & outdoor gear</p>
+      </div>
+      <div class="category-card" onclick="filterByCategory('beauty-care')">
+        <i class="fas fa-spa"></i>
+        <h3>Beauty</h3>
+        <p>Natural & local products</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Filter Bar -->
+<div class="categories">
+  <button class="category-btn active" onclick="filterByCategory('all')">All Products</button>
+  <button class="category-btn" onclick="filterByCategory('electronics')">Electronics</button>
+  <button class="category-btn" onclick="filterByCategory('fashion')">Fashion</button>
+  <button class="category-btn" onclick="filterByCategory('home-kitchen')">Home & Kitchen</button>
+  <button class="category-btn" onclick="filterByCategory('books-media')">Books & Media</button>
+  <button class="category-btn" onclick="filterByCategory('sports-fitness')">Sports & Fitness</button>
+  <button class="category-btn" onclick="filterByCategory('beauty-care')">Beauty & Care</button>
+</div>
+
 <section class="products" id="productList"></section>
+
+<!-- Cart Sidebar -->
+<div id="cart-sidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-cart" onclick="hideCart()">×</button>
+  </div>
+  <div id="cart-items" class="cart-items">
+    <!-- Cart items will be populated here -->
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <strong>Total: <span id="cart-total">₹0</span></strong>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<!-- Cart overlay -->
+<div id="cart-overlay" class="cart-overlay" onclick="hideCart()"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+<!-- Categories -->
+<div class="categories">
+  <button class="category-btn active" onclick="filterByCategory('all')">📦 All</button>
+  <button class="category-btn" onclick="filterByCategory('electronics')">📱 Electronics</button>
+  <button class="category-btn" onclick="filterByCategory('fashion')">👕 Fashion</button>
+  <button class="category-btn" onclick="filterByCategory('home-kitchen')">🏠 Home & Kitchen</button>
+  <button class="category-btn" onclick="filterByCategory('books-media')">📚 Books & Media</button>
+  <button class="category-btn" onclick="filterByCategory('sports-fitness')">⚽ Sports & Fitness</button>
+  <button class="category-btn" onclick="filterByCategory('beauty-care')">💄 Beauty & Care</button>
+</div>
+
+<!-- Filters and Sort Bar -->
+<div class="filters-bar">
+  <div class="container">
+    <div class="filters-content">
+      <div class="results-info">
+        <span id="results-count">32 Products</span>
+      </div>
+
+      <div class="filters-group">
+        <div class="filter-dropdown">
+          <button onclick="toggleFilterDropdown('sort')" class="filter-btn">
+            <i class="fas fa-sort"></i> Sort by: <span id="sort-text">Relevance</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div id="sort-dropdown" class="dropdown-menu">
+            <a href="#" onclick="sortProducts('relevance')">Relevance</a>
+            <a href="#" onclick="sortProducts('price-low')">Price: Low to High</a>
+            <a href="#" onclick="sortProducts('price-high')">Price: High to Low</a>
+            <a href="#" onclick="sortProducts('rating')">Customer Rating</a>
+            <a href="#" onclick="sortProducts('newest')">Newest First</a>
+          </div>
+        </div>
+
+        <div class="filter-dropdown">
+          <button onclick="toggleFilterDropdown('price')" class="filter-btn">
+            <i class="fas fa-rupee-sign"></i> Price Range
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div id="price-dropdown" class="dropdown-menu">
+            <div class="price-range">
+              <input type="range" id="min-price" min="0" max="200000" value="0" step="1000">
+              <input type="range" id="max-price" min="0" max="200000" value="200000" step="1000">
+              <div class="price-inputs">
+                <input type="number" id="min-price-input" placeholder="Min" min="0">
+                <span>-</span>
+                <input type="number" id="max-price-input" placeholder="Max" min="0">
+                <button onclick="applyPriceFilter()">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-dropdown">
+          <button onclick="toggleFilterDropdown('rating')" class="filter-btn">
+            <i class="fas fa-star"></i> Rating
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div id="rating-dropdown" class="dropdown-menu">
+            <label><input type="checkbox" onchange="filterByRating(4)"> 4★ & above</label>
+            <label><input type="checkbox" onchange="filterByRating(3)"> 3★ & above</label>
+            <label><input type="checkbox" onchange="filterByRating(2)"> 2★ & above</label>
+            <label><input type="checkbox" onchange="filterByRating(1)"> 1★ & above</label>
+          </div>
+        </div>
+
+        <button onclick="clearAllFilters()" class="clear-filters-btn">
+          <i class="fas fa-times"></i> Clear All
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="products" id="productList"></section>
+
+<!-- Recently Viewed Section -->
+<section class="recently-viewed" id="recently-viewed" style="display: none;">
+  <div class="container">
+    <h2><i class="fas fa-history"></i> Recently Viewed</h2>
+    <div class="recent-products" id="recent-products"></div>
+  </div>
+</section>
+
+<!-- Modals -->
+<div id="login-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Login to ShopKart</h3>
+      <button onclick="closeModal('login-modal')" class="close-modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email or Mobile Number</label>
+          <input type="text" id="login-email" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required>
+        </div>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+      <div class="modal-footer">
+        <p>New to ShopKart? <a href="#" onclick="switchToSignup()">Create an account</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="signup-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Sign Up for ShopKart</h3>
+      <button onclick="closeModal('signup-modal')" class="close-modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-mobile">Mobile Number</label>
+          <input type="tel" id="signup-mobile" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" required>
+        </div>
+        <button type="submit" class="btn-primary">Create Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Product Quick View Modal -->
+<div id="product-modal" class="modal">
+  <div class="modal-content large-modal">
+    <div class="modal-header">
+      <h3 id="product-modal-title">Product Details</h3>
+      <button onclick="closeModal('product-modal')" class="close-modal">&times;</button>
+    </div>
+    <div class="modal-body" id="product-modal-body">
+      <!-- Product details will be populated here -->
+    </div>
+  </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div id="cart-sidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+    <button class="close-cart" onclick="hideCart()">×</button>
+  </div>
+  <div id="cart-items" class="cart-items">
+    <!-- Cart items will be populated here -->
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <strong>Total: <span id="cart-total">₹0</span></strong>
+    </div>
+    <button class="checkout-btn" onclick="proceedToCheckout()">
+      <i class="fas fa-credit-card"></i> Proceed to Checkout
+    </button>
+  </div>
+</div>
+
+<!-- Cart overlay -->
+<div id="cart-overlay" class="cart-overlay" onclick="hideCart()"></div>
+
+<!-- Footer -->
+<footer class="main-footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4><i class="fas fa-info-circle"></i> About ShopKart</h4>
+        <p>India's leading online shopping destination offering a wide range of products at the best prices.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4><i class="fas fa-shopping-bag"></i> Shop</h4>
+        <a href="#" onclick="filterByCategory('electronics')">Electronics</a>
+        <a href="#" onclick="filterByCategory('fashion')">Fashion</a>
+        <a href="#" onclick="filterByCategory('home-kitchen')">Home & Kitchen</a>
+        <a href="#" onclick="filterByCategory('books-media')">Books & Media</a>
+        <a href="#" onclick="filterByCategory('sports-fitness')">Sports</a>
+        <a href="#" onclick="filterByCategory('beauty-care')">Beauty</a>
+      </div>
+
+      <div class="footer-section">
+        <h4><i class="fas fa-user"></i> Account</h4>
+        <a href="#" onclick="showProfile()">My Account</a>
+        <a href="#" onclick="showOrders()">Order History</a>
+        <a href="#" onclick="showWishlist()">Wishlist</a>
+        <a href="#" onclick="showAddresses()">Addresses</a>
+      </div>
+
+      <div class="footer-section">
+        <h4><i class="fas fa-headset"></i> Support</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Returns</a>
+        <a href="#">Size Guide</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="payment-methods">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-paypal"></i>
+        <i class="fab fa-google-pay"></i>
+        <i class="fab fa-apple-pay"></i>
+      </div>
+      <p>&copy; 2024 ShopKart. All rights reserved. | Made with <i class="fas fa-heart text-red"></i> in India</p>
+    </div>
+  </div>
+</footer>
 
 <script src="script.js"></script>
 </body>
